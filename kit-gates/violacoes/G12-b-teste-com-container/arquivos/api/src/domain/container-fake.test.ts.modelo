@@ -1,0 +1,9 @@
+import { describe, expect, it } from 'vitest'
+import type { ticketService } from '../container'
+
+describe('container', () => {
+  it('tem serviço de chamados', () => {
+    const servico: typeof ticketService | null = null
+    expect(servico).toBeNull()
+  })
+})

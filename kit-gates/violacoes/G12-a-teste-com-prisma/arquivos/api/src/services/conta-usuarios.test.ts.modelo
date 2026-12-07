@@ -1,0 +1,9 @@
+import { describe, expect, it } from 'vitest'
+import type { User } from '@prisma/client'
+
+describe('usuário', () => {
+  it('tem e-mail', () => {
+    const usuario = { email: 'a@b.c' } as User
+    expect(usuario.email).toBe('a@b.c')
+  })
+})

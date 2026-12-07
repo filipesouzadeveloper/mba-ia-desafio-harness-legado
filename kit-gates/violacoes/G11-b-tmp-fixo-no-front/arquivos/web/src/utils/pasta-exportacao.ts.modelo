@@ -1,0 +1,1 @@
+export const pastaExportacao = '/tmp/balcao/exportacoes'

@@ -153,7 +153,7 @@ function g5() {
 }
 
 function depcruise() {
-  const ids = ['G4', 'G6', 'G7', 'G8', 'G9'].filter((id) => wanted(id))
+  const ids = ['G4', 'G6', 'G7', 'G8', 'G9', 'G12'].filter((id) => wanted(id))
   const targets = ['api/src', 'web/src', 'web/vite.config.ts'].filter((t) => fs.existsSync(path.join(ROOT, t)))
   const res = node(bin('.', 'dependency-cruiser', 'depcruise'), [...targets, '--config', '.dependency-cruiser.cjs', '--output-type', 'json'])
   let report = null
@@ -174,6 +174,22 @@ function depcruise() {
   if (!report) {
     show(res.out)
     ids.forEach((id) => add(id, 'api+web (dependency-cruiser falhou)'))
+  }
+}
+
+function ownRules() {
+  const ids = ['G11', 'G13'].filter((id) => wanted(id))
+  const res = node(path.join(ROOT, 'scripts/gates/own-rules.mjs'), [ROOT])
+  const hits = res.stdout.split('\n').filter((l) => ids.some((id) => l.startsWith(`${id} `)))
+  section(`${ids.join('/')} regras próprias (endereço fixo, supressão)`, res, hits.length ? `${hits.length} ocorrência(s)` : '')
+  show(hits.join('\n'))
+  for (const h of hits) {
+    const [id, where] = h.split(' ')
+    add(id, where.split(':')[0])
+  }
+  if (res.code !== 0 && hits.length === 0) {
+    show(res.out)
+    ids.forEach((id) => add(id, 'api+web (verificador falhou)'))
   }
 }
 
@@ -222,8 +238,9 @@ const checks = [
   ['G2', g2],
   ['G3', g3],
   ['G5', g5],
-  [['G4', 'G6', 'G7', 'G8', 'G9'], depcruise],
+  [['G4', 'G6', 'G7', 'G8', 'G9', 'G12'], depcruise],
   ['G10', g10],
+  [['G11', 'G13'], ownRules],
 ]
 for (const [ids, fn] of checks) {
   if (!wanted(...[].concat(ids))) continue

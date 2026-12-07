@@ -1,4 +1,4 @@
-// G4, G6, G7, G8 e G9: regras de dependência. O nome de cada regra é o ID que aparece na lista do `npm run gates`.
+// G4, G6, G7, G8 e G9 (enunciado) e G12 (própria): regras de dependência. O nome de cada regra é o ID que aparece na lista do `npm run gates`.
 // tsPreCompilationDeps: true faz imports só de tipo (import type, export type) contarem como dependência.
 const EXPRESS_OU_MULTER = '^(express|multer)$|(^|/)node_modules/(@types/)?(express|multer)/'
 
@@ -38,6 +38,22 @@ module.exports = {
       severity: 'error',
       from: { path: '^(api|web)/src/' },
       to: { circular: true },
+    },
+    {
+      name: 'G12',
+      comment:
+        'Regra própria: teste unitário (api/src/**/*.test.ts) roda sem banco. Não importa @prisma/client, ' +
+        'repositories/prisma nem o container (que instancia os repositórios reais). Use repositórios fake.',
+      severity: 'error',
+      from: { path: '^api/src/.+\\.test\\.ts$' },
+      to: {
+        path: [
+          '^@prisma/client',
+          '(^|/)node_modules/(@prisma/client|\\.prisma)/',
+          '^api/src/repositories/prisma\\.ts$',
+          '^api/src/container\\.ts$',
+        ],
+      },
     },
   ],
   options: {

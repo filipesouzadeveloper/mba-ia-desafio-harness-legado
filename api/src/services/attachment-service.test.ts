@@ -1,3 +1,5 @@
+import os from 'node:os'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { AttachmentService } from './attachment-service'
 import { TicketService } from './ticket-service'
@@ -32,7 +34,7 @@ function file(overrides: Partial<UploadedFile>): UploadedFile {
 }
 
 describe('AttachmentService', () => {
-  const service = new AttachmentService(fakeAttachments, fakeTicketService(ticket), '/tmp/balcao-teste-nao-usado')
+  const service = new AttachmentService(fakeAttachments, fakeTicketService(ticket), path.join(os.tmpdir(), 'balcao-teste-nao-usado'))
 
   it('exige arquivo', async () => {
     await expect(service.upload(customer, 't1', undefined)).rejects.toMatchObject({ code: 'validation_error' })

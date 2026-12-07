@@ -1,0 +1,4 @@
+export function somaSegura(a: number, b: number): number {
+  // @ts-ignore
+  return a + b
+}
