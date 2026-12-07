@@ -163,6 +163,9 @@ A API responde exatamente como antes: a suíte caixa-preta do repositório base 
   as regras de trabalho, cada uma aprendida num incidente. O detalhe fica em `docs/` (progressive disclosure):
   [arquitetura](docs/arquitetura.md) e [gates](docs/gates.md).
 - O **README** foi reescrito para humanos: um comando para subir em vez de seis passos em três terminais.
+- **Validação com um agente novo.** Depois da troca, abrimos uma sessão nova do Claude Code numa worktree limpa, sem contexto.
+  Ela achou o `AGENTS.md`, subiu o ambiente com `npm run up`, conferiu a triagem e rodou gates e blackbox de primeira, com
+  endereços próprios. O único tropeço (achar que `npm ci` adiciona dependência) virou o incidente 8 e um ajuste no `AGENTS.md`.
 
 ## Registro de incidentes
 

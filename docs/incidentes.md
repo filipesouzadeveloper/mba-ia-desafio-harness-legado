@@ -72,3 +72,14 @@ repita e anote aqui o hash do commit da mudança.
 - **Mudança no harness.** O `scripts/balcao.mjs` passou a acumular os logs (`.balcao/logs/*.log`), com um marcador
   `===== <data> subida: <processo> =====` a cada subida. O `npm run info` mostra `PARADO (veja .balcao/logs/<processo>.log)`.
 - **Commit:** `0709307`
+
+## 8. Uma sessão nova entendeu que dependência nova se instala com `npm ci`
+
+- **O que aconteceu.** Para validar o harness, abrimos uma sessão **nova** do Claude Code numa worktree limpa, sem contexto,
+  só com o `CLAUDE.md` e o `AGENTS.md`. Ela subiu o ambiente, conferiu a triagem e rodou gates e blackbox de primeira. Mas,
+  ao resumir as regras, escreveu "dependência nova se instala com `npm ci`". O `npm ci` só reinstala o que já está no lockfile;
+  um agente que seguisse isso falharia ao tentar adicionar um pacote. A causa era a frase ambígua do `AGENTS.md`
+  ("Para instalar dependências, use `npm ci`. Se adicionar ou remover uma...").
+- **Mudança no harness.** O `AGENTS.md` separa os dois casos: o `npm ci` reinstala o lockfile (o `npm run up` já faz isso);
+  `npm install <pacote>` e `npm uninstall <pacote>`, dentro de `api/` ou `web/`, mudam dependências, com a conferência do lockfile no `git diff`.
+- **Commit:** `dc6067b`
