@@ -1,0 +1,13 @@
+{
+  "name": "balcao",
+  "private": true,
+  "description": "Harness do Balcão: subir, derrubar e verificar cada cópia do repositório.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "up": "node scripts/balcao.mjs up",
+    "down": "node scripts/balcao.mjs down",
+    "info": "node scripts/balcao.mjs info"
+  }
+}

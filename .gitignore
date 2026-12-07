@@ -1,3 +1,6 @@
 node_modules
 .env
+.env.local
 dist
+# estado local de cada cópia (portas, pids, logs, anexos), criado por `npm run up`
+.balcao/

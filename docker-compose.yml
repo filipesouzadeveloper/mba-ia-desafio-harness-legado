@@ -1,3 +1,5 @@
+# Postgres de UMA cópia do Balcão. `npm run up` sobe com projeto e porta próprios
+# (docker compose -p balcao-<id>, BALCAO_DB_PORT), então várias worktrees convivem.
 services:
   db:
     image: postgres:16
@@ -6,7 +8,13 @@ services:
       POSTGRES_PASSWORD: balcao
       POSTGRES_DB: balcao
     ports:
-      - "5432:5432"
+      - "${BALCAO_DB_PORT:-5432}:5432"
+    healthcheck:
+      # -h 127.0.0.1: ignora o servidor temporário do initdb, que só escuta no socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U balcao -d balcao"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
     volumes:
       - pgdata:/var/lib/postgresql/data
 
