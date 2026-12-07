@@ -296,6 +296,11 @@ async function up() {
   installDeps(API_DIR)
   installDeps(WEB_DIR)
 
+  // Hook de pre-commit (tipo, lint e supressão) ativo em todo clone/worktree que subiu.
+  if (run('git', ['rev-parse', '--is-inside-work-tree'], { allowFail: true }).status === 0) {
+    run('git', ['config', 'core.hooksPath', '.githooks'])
+  }
+
   // 5. Postgres desta cópia.
   log(`subindo o Postgres (projeto ${PROJECT}, porta ${ports.db})...`)
   compose(['up', '-d', '--wait'], { env: { BALCAO_DB_PORT: String(ports.db) } })
