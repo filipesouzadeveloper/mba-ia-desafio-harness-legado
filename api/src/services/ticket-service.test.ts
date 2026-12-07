@@ -51,6 +51,10 @@ class FakeTicketRepository implements TicketRepository {
     Object.assign(ticket, data, { updatedAt: new Date() })
     return ticket
   }
+
+  async listPendingTriage(limit: number) {
+    return this.items.filter((t) => t.triageStatus === 'pending').slice(0, limit)
+  }
 }
 
 class FakeReplyRepository implements ReplyRepository {
