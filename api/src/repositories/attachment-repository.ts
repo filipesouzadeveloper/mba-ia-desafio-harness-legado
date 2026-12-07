@@ -1,7 +1,7 @@
 import { Attachment } from '../domain/ticket'
 import { prisma } from './prisma'
 
-export type NewAttachment = {
+type NewAttachment = {
   ticketId: string
   uploaderId: string
   originalName: string

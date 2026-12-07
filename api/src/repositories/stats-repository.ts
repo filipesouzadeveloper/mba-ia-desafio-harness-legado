@@ -1,7 +1,7 @@
 import { prisma } from './prisma'
 import { TicketCategory, TicketPriority, TicketStatus } from '../domain/ticket'
 
-export type TicketCounts = {
+type TicketCounts = {
   byStatus: { status: TicketStatus; count: number }[]
   byCategory: { category: TicketCategory | null; count: number }[]
   byPriority: { priority: TicketPriority | null; count: number }[]
