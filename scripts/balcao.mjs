@@ -206,7 +206,9 @@ function installDeps(dir) {
 function startDetached(name, args, cwd, env) {
   fs.mkdirSync(LOG_DIR, { recursive: true })
   const logFile = path.join(LOG_DIR, `${name}.log`)
-  const fd = fs.openSync(logFile, 'w')
+  // Acumula (não sobrescreve): se um processo morrer, a próxima subida não apaga o motivo.
+  const fd = fs.openSync(logFile, 'a')
+  fs.writeSync(fd, `\n===== ${new Date().toISOString()} subida: ${name} =====\n`)
   const child = spawn(process.execPath, args, {
     cwd,
     env: { ...process.env, ...env },
@@ -343,7 +345,7 @@ function info() {
   const state = readState()
   if (!state.ports) fail('esta cópia ainda não subiu. Rode: npm run up')
   printInfo(state)
-  const procs = Object.entries(state.pids || {}).map(([k, pid]) => `${k}=${isAlive(pid) ? 'no ar' : 'parado'}`)
+  const procs = Object.entries(state.pids || {}).map(([k, pid]) => (isAlive(pid) ? `${k}=no ar` : `${k}=PARADO (veja .balcao/logs/${k}.log)`))
   console.log(`  Processos ...... ${procs.join(', ') || 'parados'}`)
 }
 
