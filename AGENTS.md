@@ -39,7 +39,8 @@ Este arquivo é o índice; o detalhe está nos links. Responda em português.
 ## Regras de trabalho (cada uma veio de um erro real; ver `docs/incidentes.md`)
 - Não mude o comportamento da API: rotas, corpos, status e códigos de erro. A blackbox não cobre tudo,
   então não normalize nem "limpe" a entrada na rota; repasse para o serviço como ela chega.
-- Para instalar dependências, use `npm ci`. Se adicionar ou remover uma, confira no `git diff` que o lockfile mudou só nesse pacote.
+- Dependências: `npm ci` só reinstala o que já está no lockfile (o `npm run up` já faz isso) e não adiciona pacote.
+  Para adicionar ou remover, use `npm install <pacote>` ou `npm uninstall <pacote>` dentro de `api/` ou `web/`. Depois confira no `git diff` que o lockfile mudou só nesse pacote.
 - Processos: use `npm run down` e `npm run up`. Nunca `pkill` nem `kill -9`, que derrubam outras cópias e até o seu shell.
 - Violação se corrige, não se esconde: comentário de supressão é violação (G13), e excluir arquivo na config de um gate não vale.
 - Endereço fixo (porta, `localhost`, `/tmp`) só em `config/` (G11).
