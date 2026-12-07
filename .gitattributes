@@ -1,0 +1,4 @@
+# Sempre LF no repositório e no checkout: scripts bash e o hook quebram com CRLF no Linux/macOS.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
