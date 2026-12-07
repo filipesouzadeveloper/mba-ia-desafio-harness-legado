@@ -71,8 +71,14 @@ function ensureDeps() {
       process.exit(1)
     }
   }
-  if (!fs.existsSync(path.join(ROOT, 'api/node_modules/.prisma/client/index.d.ts'))) {
-    node(bin('api', 'prisma'), ['generate'], path.join(ROOT, 'api'))
+  // Depois de um `npm ci`, o @prisma/client fica com um client vazio (stub, sem schema.prisma) e o G1
+  // acusaria erros de tipo falsos nos repositórios. Regenera se o client não foi gerado do schema atual.
+  const generated = path.join(ROOT, 'api/node_modules/.prisma/client/schema.prisma')
+  const schema = fs.readFileSync(path.join(ROOT, 'api/prisma/schema.prisma'), 'utf8')
+  if (!fs.existsSync(generated) || fs.readFileSync(generated, 'utf8') !== schema) {
+    console.log('[gates] gerando o Prisma Client (prisma generate)...')
+    const r = node(bin('api', 'prisma'), ['generate'], path.join(ROOT, 'api'))
+    if (r.code !== 0) console.log(r.out)
   }
 }
 
