@@ -63,3 +63,12 @@ repita e anote aqui o hash do commit da mudança.
 - **Mudança no harness.** O `AGENTS.md` diz que a blackbox não cobre tudo e proíbe normalizar ou "limpar" a entrada na
   rota: ela vai para o serviço como chegou. O serviço passou a aceitar `unknown` e manter a validação de sempre.
 - **Commit:** `c72c115`
+
+## 7. O worker morreu em silêncio e a subida seguinte apagou o motivo
+
+- **O que aconteceu.** Ao conferir os comandos do `AGENTS.md`, o `npm run info` mostrou `worker=parado`, com API e front no ar.
+  O agente rodou `npm run up` de novo para seguir, e a nova subida **sobrescreveu** o `.balcao/logs/worker.log`. O motivo da
+  queda se perdeu e não deu para investigar. Sem o `info`, um chamado ficaria "Em triagem" para sempre sem explicação.
+- **Mudança no harness.** O `scripts/balcao.mjs` passou a acumular os logs (`.balcao/logs/*.log`), com um marcador
+  `===== <data> subida: <processo> =====` a cada subida. O `npm run info` mostra `PARADO (veja .balcao/logs/<processo>.log)`.
+- **Commit:** `0709307`
